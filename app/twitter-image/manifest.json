@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Twitter Image Muter",
+  "version": "1.0.0",
+  "description": "Hide tweets that contain blocked images using perceptual hashing.",
+  "permissions": ["contextMenus", "storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://twitter.com/*",
+    "https://x.com/*",
+    "http://localhost:3000/*",
+    "https://your-nextjs-domain.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://twitter.com/*", "https://x.com/*"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
